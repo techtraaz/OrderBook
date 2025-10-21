@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/orderbook")
 @RequiredArgsConstructor
+@CrossOrigin(origins = "http://localhost:5173")
 public class OrderBookController {
 
     private final OrderBookService orderBookService;
@@ -31,10 +32,11 @@ public class OrderBookController {
         return orderBookService.placeSellOrder(sellOrderDto);
     }
 
-
     @PostMapping("order/buy")
     ResponseEntity<ApiResponse> buyOrder(@RequestBody BuyOrderDto buyOrderDto){
         return orderBookService.placeBuyOrder(buyOrderDto);
     }
+
+
 
 }

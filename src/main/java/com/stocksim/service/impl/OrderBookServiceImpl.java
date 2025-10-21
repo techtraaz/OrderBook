@@ -12,6 +12,7 @@ import com.stocksim.repo.StockRepo;
 import com.stocksim.service.OrderBookService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -25,6 +26,7 @@ public class OrderBookServiceImpl implements OrderBookService {
     private final StockRepo stockRepo;
     private final SellOrderRepo sellOrderRepo;
     private final BuyOrderRepo buyOrderRepo;
+    private final SimpMessagingTemplate messagingTemplate;
 
     @Override
     public ResponseEntity<ApiResponse> getStockByStockId(String symbol) {
@@ -77,12 +79,13 @@ public class OrderBookServiceImpl implements OrderBookService {
 
         SellOrder savedOrder = sellOrderRepo.save(sellOrder);
 
+        messagingTemplate.convertAndSend("/topic/orders", sellOrder);
+
         ApiResponse apiResponse = new ApiResponse("success","Order Placed",savedOrder);
         return ResponseEntity.ok(apiResponse);
 
 
     }
-
 
 
     @Override
@@ -110,6 +113,8 @@ public class OrderBookServiceImpl implements OrderBookService {
 
 
     }
+
+
 
 
 }
