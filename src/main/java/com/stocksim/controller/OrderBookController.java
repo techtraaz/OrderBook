@@ -4,6 +4,7 @@ import com.stocksim.dto.ApiResponse;
 import com.stocksim.dto.BuyOrderDto;
 import com.stocksim.dto.SellOrderDto;
 import com.stocksim.entity.SellOrder;
+import com.stocksim.enums.SortOrder;
 import com.stocksim.service.OrderBookService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -35,6 +36,11 @@ public class OrderBookController {
     @PostMapping("order/buy")
     ResponseEntity<ApiResponse> buyOrder(@RequestBody BuyOrderDto buyOrderDto){
         return orderBookService.placeBuyOrder(buyOrderDto);
+    }
+
+    @PostMapping("/orders/filter")
+    ResponseEntity<ApiResponse> filterOrders(@RequestParam(defaultValue = "DESC") SortOrder sortOrder){
+        return orderBookService.filterByTime(sortOrder);
     }
 
 
